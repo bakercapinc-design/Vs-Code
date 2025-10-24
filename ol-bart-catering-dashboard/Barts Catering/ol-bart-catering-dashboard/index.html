@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ol' Bart Southern Eats Catering Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workflow-readability.css">
+  <link rel="stylesheet" href="brand-overrides.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff4500">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bart's Dashboard">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8ZGVmcz4KPHN0eWxlPgouYmJxLWljb24geyBmb250LXNpemU6IDEwMHB4OyB9Ci5iYnEtdGV4dCB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgc2Fucy1zZXJpZjsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZvbnQtc2l6ZTogMjRweDsgZmlsbDogI0ZGRkZGRjsgfQo8L3N0eWxlPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MCIgeDE9IjAiIHkxPSIwIiB4Mj0iMTkyIiB5Mj0iMTkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNGRjQ1MDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjREMyNjI2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHRleHQgeD0iOTYiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImJicS1pY29uIj7wn42WPC90ZXh0Pgo8dGV4dCB4PSI5NiIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iYmJxLXRleHQiPkJhcnQnczwvdGV4dD4KPC9zdmc+">
+  <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(registration => {
+            console.log('SW registered: ', registration);
+          })
+          .catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+</head>
+  <body>
+    <script src="config.js"></script>
+    <script src="pwa-init.js"></script>
+    <script src="help-system.js"></script>
+    <script src="smart-help.js"></script>
+    <script src="element-help.js"></script>
+    <script src="perfection-engine.js"></script>
+    <script src="performance-optimizer.js"></script>
+    <script src="advanced-analytics.js"></script>
+    <script src="visual-perfection.js"></script>
+    <script src="master-integration.js"></script>
+    <script src="features-showcase.js"></script>
+    <script src="workflow-ui.js"></script>
+    <script src="workflow-enhancer.js"></script>
+    <div id="onboarding-popup" class="onboarding-popup" style="display:none;">
+      <div class="onboarding-content">
+        <h2>Welcome to Ol' Bart Southern Eats Dashboard!</h2>
+        <p>This dashboard helps you manage events, staff, inventory, and more. Click 'Next' to see a quick tour.</p>
+        <button id="onboarding-next">Next</button>
+        <button id="onboarding-close">Close</button>
+      </div>
+    </div>
+  <header class="dashboard-header">
+    <h1>Ol' Bart Southern Eats Catering Dashboard</h1>
+    <p class="designer-credit">Designed & Powered by Baker Aldridge</p>
+    <div class="global-search-bar">
+      <input type="text" id="global-search" placeholder="Search dashboard..." aria-label="Global Search" />
+      <span class="search-icon" aria-hidden="true">🔍</span>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme">
+      <span class="theme-icon" id="theme-icon" aria-hidden="true">🌞</span>
+      <span class="theme-label">Light Mode</span>
+    </button>
+    <button id="contrast-toggle" class="contrast-toggle" aria-label="Toggle high contrast mode">
+      <span class="contrast-icon" aria-hidden="true">🌓</span>
+      <span class="contrast-label">High Contrast</span>
+    </button>
+  </header>
+  <nav class="dashboard-nav" aria-label="Main navigation">
+    <ul>
+  <li class="nav-category operations"><a href="#" onclick="showPage('operations')" tabindex="0" aria-label="Operations Dashboard">Operations</a></li>
+  <li class="nav-category management"><a href="#" onclick="showPage('management')" tabindex="0" aria-label="Management Dashboard">Management</a></li>
+  <li class="nav-category business"><a href="#" onclick="showPage('business')" tabindex="0" aria-label="Business Dashboard">Business</a></li>
+  <li class="nav-category emergency"><a href="#" onclick="showPage('emergency')" tabindex="0" aria-label="Emergency Dashboard">Emergency</a></li>
+    </ul>
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation" tabindex="0">☰</button>
+  </nav>
+  
+  <main>
+    <!-- Interactive AI Assistant Button (Global) -->
+    <div id="ai-assistant-button" class="ai-assistant-floating">
+      <div class="ai-avatar">
+        <span class="ai-face">🤖</span>
+        <div class="ai-pulse"></div>
+      </div>
+      <div class="ai-greeting">
+        <span id="ai-greeting-text">Hi! I'm Chef Bot AI. Click me for instant help!</span>
+      </div>
+    </div>
+
+    <!-- AI Chat Interface (Hidden by default) -->
+    <div id="ai-chat-interface" class="ai-chat-container" style="display: none;">
+      <div class="ai-chat-header">
+        <h3>🧠 Chef Bot AI Assistant</h3>
+        <button class="ai-close-btn" onclick="closeAIChat()">×</button>
+      </div>
+      <div class="ai-chat-messages" id="ai-chat-messages">
+        <div class="ai-message">
+          <strong>Chef Bot:</strong> Hello! I'm your AI assistant. I can help you with orders, cost optimization, inventory, or answer any questions about your catering business. How can I help you today?
+        </div>
+      </div>
+      <div class="ai-chat-input">
+        <input type="text" id="ai-input" placeholder="Ask me anything about your business..." onkeypress="handleAIInput(event)">
+        <button onclick="sendAIMessage()">Send</button>
+      </div>
+    </div>
+
+    <!-- Operations Dashboard Page -->
+    <div id="operations-page" class="dashboard-page active">
+      <div class="page-header enhanced-header">
+        <div class="header-content">
+          <h2>Operations Dashboard</h2>
+          <p class="header-subtitle">AI-assisted command center to manage events, kitchen production, and service teams</p>
+          <div class="workflow-breadcrumb">
+            <span class="breadcrumb-item active">Operations</span>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-item">Dashboard Overview</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="quick-action-btn" onclick="workflowUI.startEventPlanning()" title="Start Event Planning Workflow">
+            <span class="btn-icon">🎪</span>
+            <span class="btn-text">Quick Event</span>
+          </button>
+          <button class="quick-action-btn" onclick="workflowUI.showWorkflowWizard()" title="Open Workflow Assistant">
+            <span class="btn-icon">🧭</span>
+            <span class="btn-text">Workflow Guide</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Smart Customer Questionnaire -->
+      <section id="customer-questionnaire" class="questionnaire-section workflow-enhanced">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <div class="section-info">
+            <h2>📋 Smart Customer Intake Questionnaire</h2>
+            <p class="section-description">Collect customer requirements through our intelligent questionnaire system</p>
+          </div>
+          <span class="help-icon" title="Interactive questionnaire that feeds customer data directly into your dashboard for optimized service planning.">?</span>
+        </div>
+        
+        <div class="workflow-progress-bar">
+          <div class="progress-step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-label">Setup</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step active">
+            <div class="step-circle">2</div>
+            <div class="step-label">Collect Info</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step pending">
+            <div class="step-circle">3</div>
+            <div class="step-label">Process</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step pending">
+            <div class="step-circle">4</div>
+            <div class="step-label">Quote</div>
+          </div>
+        </div>
+        
+        <div class="workflow-instructions">
+          <div class="instruction-card">
+            <div class="instruction-icon">💡</div>
+            <div class="instruction-text">
+              <strong>Next Step:</strong> Use the questionnaire below to gather customer requirements. The AI will automatically calculate pricing and suggest optimizations.
+            </div>
+          </div>
+        </div>
+        
+        <div id="questionnaire-container" class="enhanced-container"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Live Dashboard Preview -->
+      <section id="dashboard-preview" class="dashboard-preview-section workflow-enhanced">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <div class="section-info">
+            <h2>📊 Live Dashboard Integration</h2>
+            <p class="section-description">Real-time preview of how customer data integrates with your operational systems</p>
+          </div>
+          <span class="help-icon" title="Real-time preview of how customer questionnaire data integrates with your operational dashboard.">?</span>
+        </div>
+        
+        <div class="integration-flow">
+          <div class="flow-step">
+            <div class="flow-icon">📝</div>
+            <div class="flow-title">Customer Input</div>
+            <div class="flow-description">Questionnaire data collected</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-icon">🤖</div>
+            <div class="flow-title">AI Processing</div>
+            <div class="flow-description">Intelligent analysis & optimization</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-icon">📊</div>
+            <div class="flow-title">Dashboard Update</div>
+            <div class="flow-description">Live metrics & recommendations</div>
+          </div>
+        </div>
+        
+        <div id="dashboard-preview-container" class="enhanced-container"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Hero Welcome Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>🍖 Welcome to Ol' Bart's Command Center</h1>
+            <p>The most advanced AI-powered BBQ catering management system in the industry. Outperform competitors with revolutionary automation, cost optimization, and predictive analytics.</p>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="stat-number">$18K+</div>
+                <div class="stat-label">Annual Savings</div>
+              </div>
+              <div class="hero-stat">
+                <div class="stat-number">97%</div>
+                <div class="stat-label">Order Accuracy</div>
+              </div>
+              <div class="hero-stat">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">Faster Quotes</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            🎯
+          </div>
+        </div>
+      </section>
+
+      <!-- Real-Time Business Metrics -->
+      <section class="realtime-metrics-section">
+        <h2>📊 Live Business Intelligence</h2>
+        <span class="help-icon" title="Real-time metrics updated every 30 seconds from all connected systems.">?</span>
+        <div class="metrics-grid" id="live-metrics">
+          <div class="metric-card">
+            <div class="metric-value" id="daily-revenue">$2,847</div>
+            <div class="metric-label">Today's Revenue</div>
+            <div class="metric-change change-positive">+12% vs yesterday</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="active-orders">7</div>
+            <div class="metric-label">Active Orders</div>
+            <div class="metric-change change-positive">3 new today</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="profit-margin">64.2%</div>
+            <div class="metric-label">Profit Margin</div>
+            <div class="metric-change change-positive">+2.1% optimized</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="customer-satisfaction">4.9★</div>
+            <div class="metric-label">Customer Rating</div>
+            <div class="metric-change change-positive">+0.2 this month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="cost-savings">$355</div>
+            <div class="metric-label">Weekly Savings</div>
+            <div class="metric-change change-positive">AI optimization</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="inventory-efficiency">94%</div>
+            <div class="metric-label">Inventory Efficiency</div>
+            <div class="metric-change change-positive">Waste minimized</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Competitive Analysis -->
+      <section class="competitive-analysis-section">
+        <h2>🏆 Competitive Analysis Dashboard</h2>
+        <span class="help-icon" title="Real-time competitor monitoring based on CaterTrax, FoodStorm, and other industry leaders.">?</span>
+        <div class="competitor-grid">
+          <div class="competitor-card">
+            <div class="competitor-name">🥇 Ol' Bart's (YOU)</div>
+            <div class="competitor-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.9/5 (147 reviews)</span>
+            </div>
+            <div style="margin: 10px 0;">
+              <div>Avg Price: <strong style="color: #10b981;">$16.75/guest</strong></div>
+              <div>Response Time: <strong style="color: #10b981;">< 2 hours</strong></div>
+              <div>Capacity: <strong style="color: #10b981;">500+ guests</strong></div>
+            </div>
+            <div class="competitive-advantage">🚀 AI-Powered Leader</div>
+          </div>
+          
+          <div class="competitor-card">
+            <div class="competitor-name">Joe's BBQ Catering</div>
+            <div class="competitor-rating">
+              <span class="stars">⭐⭐⭐⭐</span>
+              <span>4.2/5 (89 reviews)</span>
+            </div>
+            <div style="margin: 10px 0;">
+              <div>Avg Price: <span style="color: #ef4444;">$14.50/guest</span></div>
+              <div>Response Time: <span style="color: #ef4444;">6-8 hours</span></div>
+              <div>Capacity: <span style="color: #f59e0b;">200 guests max</span></div>
+            </div>
+            <div style="color: #ef4444; font-size: 0.8em;">❌ No online ordering</div>
+          </div>
+          
+          <div class="competitor-card">
+            <div class="competitor-name">Smoky Mountain Catering</div>
+            <div class="competitor-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.6/5 (203 reviews)</span>
+            </div>
+            <div style="margin: 10px 0;">
+              <div>Avg Price: <span style="color: #f59e0b;">$18.75/guest</span></div>
+              <div>Response Time: <span style="color: #f59e0b;">4-6 hours</span></div>
+              <div>Capacity: <span style="color: #10b981;">400 guests</span></div>
+            </div>
+            <div style="color: #f59e0b; font-size: 0.8em;">⚠️ Higher prices, slower</div>
+          </div>
+          
+          <div class="competitor-card">
+            <div class="competitor-name">Big Al's BBQ Express</div>
+            <div class="competitor-rating">
+              <span class="stars">⭐⭐⭐</span>
+              <span>3.8/5 (67 reviews)</span>
+            </div>
+            <div style="margin: 10px 0;">
+              <div>Avg Price: <span style="color: #10b981;">$12.25/guest</span></div>
+              <div>Response Time: <span style="color: #ef4444;">12+ hours</span></div>
+              <div>Capacity: <span style="color: #ef4444;">150 guests max</span></div>
+            </div>
+            <div style="color: #ef4444; font-size: 0.8em;">❌ Quality concerns</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- AI Pit Boss Assistant "Smokey" -->
+      <section id="ai-pit-boss" class="ai-section-box">
+        <h2>🤖 AI Pit Boss Assistant "Smokey"</h2>
+        <span class="help-icon" title="Your intelligent BBQ companion - get cooking advice, weather alerts, and real-time optimization suggestions.">?</span>
+        <div id="ai-pit-boss-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Live Weather Impact Monitor -->
+      <section id="weather-monitor" class="weather-section-box">
+        <h2>🌤️ Live Weather Impact Monitor</h2>
+        <span class="help-icon" title="Real-time weather tracking with BBQ cooking adjustments and event impact analysis.">?</span>
+        <div id="weather-impact-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Smart Temperature Prediction Engine -->
+      <section id="temp-prediction" class="prediction-section-box">
+        <h2>🧠 Smart Temperature Prediction Engine</h2>
+        <span class="help-icon" title="AI-powered cooking time predictions based on meat type, weight, weather, and historical data.">?</span>
+        <div id="temperature-prediction-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Workflow Progress Section -->
+      <section id="workflow-progress" class="workflow-section-box">
+        <h2>🚀 Current Jobs & Workflow Progress</h2>
+        <span class="help-icon" title="Track current job progress, cooking stages, and team assignments in real-time.">?</span>
+        <div id="workflow-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Live Timeline Workflow Section -->
+      <section id="timeline-workflow" class="timeline-section-box">
+        <h2>🕐 Live Timeline Workflow</h2>
+        <span class="help-icon" title="Complete catering workflow from order to cleanup with live progress tracking and time estimates.">?</span>
+        <div id="timeline-workflow-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Food Prep Management Section -->
+      <section id="food-prep" class="food-prep-section-box">
+        <h2>🍖 Food Prep Management</h2>
+        <span class="help-icon" title="Track food quantities, prep times, cooking schedules, and temperature requirements.">?</span>
+        <div id="food-prep-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Cook Monitoring Section -->
+      <section id="cook-monitoring" class="cook-monitoring-section-box">
+        <h2>🔥 Cook Monitoring & Logs</h2>
+        <span class="help-icon" title="Monitor cooking temperatures, times, and maintain detailed cook logs for quality control.">?</span>
+        <div id="cook-monitoring-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Equipment Checklist Section -->
+      <section id="equipment-checklist" class="equipment-section-box">
+        <h2>⚙️ Equipment Checklist</h2>
+        <span class="help-icon" title="Track equipment status, maintenance schedules, and safety checks.">?</span>
+        <div id="equipment-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Enhanced Supplies Inventory Section -->
+      <section id="supplies-inventory" class="supplies-section-box">
+        <h2>📦 Supplies Inventory</h2>
+        <span class="help-icon" title="Monitor supply levels, track usage, and get automated reorder alerts.">?</span>
+        <div id="supplies-dashboard"></div>
+      </section>
+    </div>
+
+    <!-- Management Dashboard Page -->
+    <div id="management-page" class="dashboard-page">
+      <div class="page-header">
+        <h2>👥 Management Dashboard</h2>
+        <p>Staff management, event tracking, scheduling, and team coordination</p>
+      </div>
+
+      <!-- AI Working Agent Control Center -->
+      <section id="ai-agent" class="ai-agent-section-box">
+        <h2>🧠 AI Working Agent "Chef Bot"</h2>
+        <span class="help-icon" title="Intelligent AI agent that actively manages notifications, tracks workflows, and makes real-time operational decisions.">?</span>
+        <div id="ai-agent-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Drone Integration & Smart Kitchen -->
+      <section id="drone-integration" class="drone-section-box">
+        <h2>🚁 Drone Integration & Smart Kitchen</h2>
+        <span class="help-icon" title="IoT sensors, drone delivery coordination, and smart kitchen automation for next-level operations.">?</span>
+        <div id="drone-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Augmented Reality Kitchen Assistant -->
+      <section id="ar-assistant" class="ar-section-box">
+        <h2>🥽 AR Kitchen Assistant & Training</h2>
+        <span class="help-icon" title="Augmented reality guidance for cooking, training new staff, and quality control with visual overlays.">?</span>
+        <div id="ar-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Automated SMS Alert System -->
+      <section id="sms-alerts" class="sms-section-box">
+        <h2>📱 Automated SMS Alert System</h2>
+        <span class="help-icon" title="Smart text message alerts for staff, customers, and stakeholders with automated triggers and AI recommendations.">?</span>
+        <div id="sms-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Live Cost Optimization Engine -->
+      <section id="cost-optimizer" class="cost-optimizer-section-box">
+        <h2>💰 Live Cost Optimization Engine</h2>
+        <span class="help-icon" title="Real-time supplier pricing, cost analysis, and profit optimization with automated recommendations.">?</span>
+        <div id="cost-optimizer-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Smart Inventory & Supplier Management -->
+      <section id="smart-inventory" class="inventory-section-box">
+        <h2>📦 Smart Inventory & Supplier Intelligence</h2>
+        <span class="help-icon" title="Automated supplier comparison, bulk pricing optimization, and inventory cost tracking.">?</span>
+        <div id="inventory-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Profit Maximizer Assistant -->
+      <section id="profit-maximizer" class="profit-section-box">
+        <h2>📈 AI Profit Maximizer</h2>
+        <span class="help-icon" title="Intelligent profit analysis with automated pricing recommendations and cost-saving opportunities.">?</span>
+        <div id="profit-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Smart Workflow Management -->
+      <section id="smart-workflow" class="smart-workflow-section-box">
+        <h2>⚡ Smart Workflow Management</h2>
+        <span class="help-icon" title="AI-powered workflow optimization with real-time adjustments, bottleneck detection, and efficiency recommendations.">?</span>
+        <div id="smart-workflow-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Enhanced Staff Management Section -->
+      <section id="staff-management" class="management-section-box">
+        <h2>� Staff Management & Tools</h2>
+        <span class="help-icon" title="Staff scheduling, task assignments, communication tools, and performance tracking.">?</span>
+        <div id="staff-management-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <section id="event-tracking">
+        <h2>📊 Real-Time Event Tracking</h2>
+        <span class="help-icon" title="See live progress, guest counts, and task status for your events.">?</span>
+        <div id="event-progress"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <section id="calendar">
+        <h2>� Event Calendar</h2>
+        <span class="help-icon" title="View and manage upcoming events, schedules, and bookings.">?</span>
+        <div id="calendar-view"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <section id="favorites">
+        <h2>⭐ Favorites & Quick Access</h2>
+        <div id="favorites-panel"></div>
+      </section>
+    </div>
+
+    <!-- Business Dashboard Page -->
+    <div id="business-page" class="dashboard-page">
+      <div class="page-header">
+        <h2>💰 Business Intelligence Dashboard</h2>
+        <p>AI-Powered Analytics, Market Intelligence, and Profit Optimization</p>
+      </div>
+
+      <!-- Market Intelligence Engine -->
+      <section id="market-intelligence" class="market-intel-section-box">
+        <h2>📈 Market Intelligence Engine</h2>
+        <span class="help-icon" title="AI analysis of local catering market, competitor pricing, and demand forecasting.">?</span>
+        <div id="market-intelligence-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Customer Behavior Analytics -->
+      <section id="customer-analytics" class="customer-section-box">
+        <h2>👥 Customer Behavior Analytics</h2>
+        <span class="help-icon" title="Advanced customer insights, repeat business tracking, and personalized recommendations.">?</span>
+        <div id="customer-analytics-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Home Roots Catering Price Calculator -->
+      <section id="pricing-calculator" class="calculator-section-box">
+        <h2>🧮 Home Roots Catering Price Calculator</h2>
+        <span class="help-icon" title="Calculate costs and pricing for your standard BBQ menu items based on guest count and portions.">?</span>
+        <div id="home-roots-calculator"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Custom Menu Builder -->
+      <section id="custom-menu-builder" class="menu-builder-section-box">
+        <h2>📋 Custom Menu Builder & Pricing Tool</h2>
+        <span class="help-icon" title="Build custom menus with your own items and pricing for special events and contracts.">?</span>
+        <div id="custom-menu-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Budget & Cost Analyzer Section -->
+      <section id="budget-analyzer" class="budget-section-box">
+        <h2>💰 Budget & Cost Analyzer</h2>
+        <span class="help-icon" title="Track costs, analyze profits, and manage event budgets with real-time financial insights.">?</span>
+        <div id="budget-analyzer-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <!-- Owner Portal Section -->
+      <section id="owner-portal" class="owner-portal-section-box">
+        <h2>� Owner Portal</h2>
+        <span class="help-icon" title="Secure area for owners: legal documents, insurance, health inspections, and collaboration.">?</span>
+        <div id="owner-portal-dashboard"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <section id="budget">
+        <h2>📊 Budget Overview</h2>
+        <span class="help-icon" title="Overall business budget tracking and financial reports.">?</span>
+        <div id="budget-overview"></div>
+      </section>
+    </div>
+
+    <!-- Emergency Dashboard Page -->
+    <div id="emergency-page" class="dashboard-page">
+      <div class="page-header">
+        <h2>🚨 Emergency Dashboard</h2>
+        <p>Emergency contacts, procedures, safety information, and crisis management</p>
+      </div>
+
+      <section id="emergency">
+        <h2>🚨 Emergency Information</h2>
+        <span class="help-icon" title="Critical emergency contacts, procedures, and safety protocols.">?</span>
+        <div id="emergency-info"></div>
+      </section>
+
+      <div class="section-separator"></div>
+
+      <section id="safety-protocols">
+        <h2>🛡️ Safety Protocols</h2>
+        <span class="help-icon" title="Food safety guidelines, equipment safety, and emergency procedures.">?</span>
+        <div id="safety-protocols-info"></div>
+      </section>
+    </div>
+    <section id="checklists">
+      <h2>Interactive Checklists</h2>
+    <span class="help-icon" title="Track prep, service, and cleanup tasks. Drag to reorder, check to mark done.">?</span>
+      <div id="checklist"></div>
+    </section>
+    <section id="calendar">
+      <h2>Event Calendar</h2>
+    <span class="help-icon" title="Schedule events with drag-and-drop. Add times and details easily.">?</span>
+      <div id="calendar-view"></div>
+    </section>
+    <section id="vendors">
+      <h2>Vendor & Supplier Management</h2>
+    <span class="help-icon" title="Manage vendor contacts, contracts, and ratings.">?</span>
+      <div id="vendor-list"></div>
+    </section>
+    <section id="budget">
+      <h2>Budget Dashboard</h2>
+    <span class="help-icon" title="Track expenses, payments, and profit for your events.">?</span>
+      <div id="budget-summary"></div>
+    </section>
+    <section id="documents">
+      <h2>Document Uploads</h2>
+    <span class="help-icon" title="Upload and manage menus, permits, and contracts.">?</span>
+      <div id="document-upload"></div>
+    </section>
+    <section id="guests">
+      <h2>Guest RSVP & Dietary Tracking</h2>
+    <span class="help-icon" title="Track RSVPs and dietary needs. Import/export guest lists.">?</span>
+      <div id="guest-list"></div>
+    </section>
+    <section id="alerts">
+      <h2>Alerts & Reminders</h2>
+    <span class="help-icon" title="Get urgent notifications for key tasks and deadlines.">?</span>
+      <div id="alerts-list"></div>
+    </section>
+    <section id="reports">
+      <h2>Post-Event Reports & Feedback</h2>
+    <span class="help-icon" title="Collect feedback and view analytics for your events.">?</span>
+      <div id="report-summary"></div>
+    </section>
+    <section id="ai-assistant">
+      <h2>AI Assistant</h2>
+    <span class="help-icon" title="Get quick help, menu ideas, and troubleshooting.">?</span>
+      <div id="ai-panel"></div>
+    </section>
+    <section id="inventory">
+      <h2>Inventory Management</h2>
+    <span class="help-icon" title="Track supplies and get reorder alerts.">?</span>
+      <div id="inventory-panel"></div>
+    </section>
+    <section id="notes">
+      <h2>Quick Notes</h2>
+    <span class="help-icon" title="Jot down ideas and reminders for your team.">?</span>
+      <div id="notes-panel"></div>
+    </section>
+    <section id="emergency">
+      <h2>Emergency Info Panel</h2>
+    <span class="help-icon" title="Quick access to emergency contacts and instructions.">?</span>
+      <div id="emergency-info"></div>
+    </section>
+  </main>
+  <button id="fab" class="fab" aria-label="Quick Add">+</button>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025 Ol' Bart Southern Eats. Designed & Powered by Baker Aldridge.</p>
+  </footer>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const selectors = [
+        '.section-info h2',
+        '.page-header h2',
+        '.workflow-card h3',
+        '.cook-monitor-card h3',
+        '.workflow-actions button',
+        '.quick-action-btn',
+        '.dashboard-nav a',
+        '.stat-card .stat-label'
+      ];
+
+      const emojiPattern = /^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+/u;
+
+      const scrub = () => {
+        selectors.forEach((selector) => {
+          document.querySelectorAll(selector).forEach((element) => {
+            const cleaned = element.textContent.replace(emojiPattern, '').trimStart();
+            if (cleaned && cleaned !== element.textContent) {
+              element.textContent = cleaned;
+            }
+          });
+        });
+      };
+
+      scrub();
+      window.setTimeout(scrub, 1200);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BakerHQ Security Operations Center</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+        
+        :root {
+            --primary-neon: #00ff41;
+            --secondary-neon: #0099ff;
+            --danger-neon: #ff0040;
+            --warning-neon: #ffaa00;
+            --deep-black: #000000;
+            --charcoal: #1a1a1a;
+            --dark-steel: #2a2a2a;
+            --midnight-blue: #0a0a2a;
+            --deep-purple: #1a0a2e;
+            --glass-overlay: rgba(255, 255, 255, 0.05);
+            --neon-glow: 0 0 20px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 65, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 40%, rgba(255, 0, 64, 0.05) 0%, transparent 20%),
+                linear-gradient(135deg, var(--deep-black) 0%, var(--deep-purple) 25%, var(--midnight-blue) 50%, var(--deep-black) 100%);
+            color: var(--primary-neon);
+            font-family: 'Rajdhani', 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 255, 198, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.1;
+        }
+        
+        .header {
+            text-align: center;
+            border: 2px solid var(--primary-neon);
+            padding: 40px;
+            margin-bottom: 30px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(0, 0, 0, 0.9) 0%,
+                    rgba(26, 10, 46, 0.8) 50%,
+                    rgba(0, 0, 0, 0.9) 100%
+                );
+            box-shadow: 
+                var(--neon-glow) var(--primary-neon),
+                inset 0 0 30px rgba(0, 255, 65, 0.15),
+                0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .threat-panel {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(15, 0, 0, 0.95) 0%,
+                    rgba(64, 0, 32, 0.8) 30%,
+                    rgba(96, 0, 48, 0.6) 70%,
+                    rgba(15, 0, 0, 0.95) 100%
+                );
+            border: 2px solid var(--danger-red);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                var(--neon-glow) var(--danger-red),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 12px 32px rgba(255, 0, 64, 0.25),
+                0 4px 16px rgba(0, 0, 0, 0.4);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        .threat-panel:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                var(--neon-glow) var(--danger-red),
+                0 20px 40px rgba(255, 0, 64, 0.4),
+                0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        
+        .threat-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 0, 64, 0.2),
+                transparent
+            );
+            transition: left 0.8s ease;
+        }
+        
+        .threat-panel:hover::before {
+            left: 100%;
+        }
+        
+        .status-good { 
+            color: #00ff41; 
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+        .status-warning { 
+            color: #ffff00; 
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        }
+        .status-critical { 
+            color: #ff0040; 
+            text-shadow: 0 0 10px rgba(255, 0, 64, 0.5);
+        }
+        
+        .evidence-panel {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(0, 10, 20, 0.95) 0%,
+                    rgba(0, 32, 64, 0.8) 30%,
+                    rgba(0, 48, 96, 0.6) 70%,
+                    rgba(0, 10, 20, 0.95) 100%
+                );
+            border: 2px solid var(--info-blue);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                var(--neon-glow) var(--info-blue),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 12px 32px rgba(0, 136, 255, 0.25),
+                0 4px 16px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .evidence-panel:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                var(--neon-glow) var(--info-blue),
+                0 20px 40px rgba(0, 136, 255, 0.4),
+                0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        
+        .evidence-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(0, 136, 255, 0.2),
+                transparent
+            );
+            transition: left 0.8s ease;
+        }
+        
+        .evidence-panel:hover::before {
+            left: 100%;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .glow {
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); }
+            to { box-shadow: 0 0 40px rgba(0, 255, 65, 0.6); }
+        }
+        
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+        
+        /* Premium Utility Classes */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-card {
+            padding: 20px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(255, 0, 64, 0.15) 0%,
+                    rgba(255, 0, 64, 0.05) 100%
+                );
+            border: 1px solid rgba(255, 0, 64, 0.4);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 10px 30px rgba(255, 0, 64, 0.3),
+                0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .section-margin {
+            margin: 25px 0;
+        }
+        
+        .threat-level-critical {
+            background: linear-gradient(90deg, #ff0040, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 1.2em;
+        }
+        
+        .threat-meter {
+            width: 100%;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .threat-level {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0040, #ff6b6b, #ff0040);
+            width: 85%;
+            animation: threatPulse 2s infinite;
+            border-radius: 10px;
+        }
+        
+        @keyframes threatPulse {
+            0%, 100% { width: 85%; }
+            50% { width: 90%; }
+        }
+        
+        .hacker-ip {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(255, 0, 64, 0.2);
+            border: 1px solid #ff0040;
+            border-radius: 5px;
+            margin: 3px;
+            font-family: 'Courier New', monospace;
+            animation: ipBlink 3s infinite;
+        }
+        
+        @keyframes ipBlink {
+            0%, 90% { opacity: 1; }
+            95% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #41ff00);
+            width: 100%;
+            animation: progressScan 2s linear infinite;
+        }
+        
+        @keyframes progressScan {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Professional AI Security Assistant Panel */
+        .ai-threat-panel {
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.08), rgba(0, 153, 255, 0.08));
+            box-shadow: 0 4px 24px rgba(0, 255, 65, 0.08);
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .ai-threat-panel h3 {
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .ai-summary {
+            margin-bottom: 15px;
+            font-size: 1.15em;
+            font-weight: 500;
+        }
+
+        .ai-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ai-action-button {
+            background: #0099ff;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .ai-action-button:hover {
+            background: #007acc;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚨 BakerHQ SECURITY OPERATIONS CENTER 🚨</h1>
+        <h2>THREAT MONITORING DASHBOARD</h2>
+        <p>Mission: Hunt Down Alex Sullivan Cyberstalking Operation</p>
+        <p>Status: <span class="blink status-critical">ACTIVE THREATS DETECTED</span></p>
+    </div>
+
+    <div class="threat-panel">
+        <h3>🔍 CURRENT THREAT STATUS</h3>
+        <p><span class="status-critical">🚨 CRITICAL:</span> Root Agency Certificate Still Active</p>
+        <p><span class="status-warning">⚠️ WARNING:</span> Hacker IPs May Still Be Active</p>
+        <p><span class="status-good">✅ SECURED:</span> 2,205 Stolen Emails Quarantined</p>
+        <p><span class="status-good">✅ SECURED:</span> Emergency Response Executed</p>
+    </div>
+
+    <div class="evidence-panel">
+        <h3>📋 CASE EVIDENCE SUMMARY</h3>
+        <p><strong>Case ID:</strong> BAKERHQ-2025-001</p>
+        <p><strong>Target:</strong> Alex Sullivan (Ex-Wife Insider Threat)</p>
+        <p><strong>Victim:</strong> Lillian Buttry (lillianbuttry77@gmail.com)</p>
+        <p><strong>Attack Duration:</strong> 92 Days (July 12 - October 12, 2025)</p>
+        <p><strong>Smoking Gun:</strong> Root Agency Certificate (FEE449EE0E3965A5246F000E87FDE2A065FD89D4)</p>
+        <p><strong>Stolen Data:</strong> 2,205 Emails + 150+ Fake Contact Identities</p>
+        <p><strong>Legal Status:</strong> Ready for Federal Prosecution</p>
+    </div>
+
+    <div class="threat-panel">
+        <h3>🎯 HACKER HUNTING TARGETS</h3>
+        
+        <div class="threat-meter">
+            <div class="threat-level"></div>
+        </div>
+        <p><strong>Threat Level:</strong> <span class="threat-level-critical blink">CRITICAL (Level 9/10)</span></p>
+        
+        <p><strong>Known Hacker IPs:</strong></p>
+        <div class="section-margin">
+            <span class="hacker-ip">192.168.1.101</span> <span class="status-critical">Primary Attack Source</span><br>
+            <span class="hacker-ip">192.168.1.153</span> <span class="status-critical">Secondary Source</span><br>
+            <span class="hacker-ip">192.168.1.154</span> <span class="status-critical">Backup Attack Vector</span>
+        </div>
+        
+        <p><strong>Attack Methods Identified:</strong></p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <strong>🔐 Certificate Bypass</strong><br>
+                <div class="progress-bar"><div class="progress"></div></div>
+                <small>Status: Active threat detected</small>
+            </div>
+            <div class="stat-card">
+                <strong>📧 Gmail Compromise</strong><br>
+                <div class="progress-bar"><div class="progress"></div></div>
+                <small>2,205 emails stolen</small>
+            </div>
+            <div class="stat-card">
+                <strong>🗂️ Contact Poisoning</strong><br>
+                <div class="progress-bar"><div class="progress"></div></div>
+                <small>150+ fake identities</small>
+            </div>
+            <div class="stat-card">
+                <strong>⚙️ Admin Breach</strong><br>
+                <div class="progress-bar"><div class="progress"></div></div>
+                <small>Multiple attempts blocked</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="evidence-panel">
+        <h3>🛡️ IMMEDIATE SECURITY ACTIONS REQUIRED</h3>
+        <ol>
+            <li class="status-critical">🚨 REMOVE Root Agency Certificate Immediately</li>
+            <li class="status-warning">🔐 Change All Passwords Alex Sullivan Knows</li>
+            <li class="status-warning">📱 Enable Fresh 2FA on New Devices Only</li>
+            <li class="status-warning">🚫 Block Hacker IPs with Firewall Rules</li>
+            <li class="status-good">⚖️ File Restraining Order with Evidence Package</li>
+            <li class="status-good">🏛️ Contact Law Enforcement for Federal Prosecution</li>
+        </ol>
+    </div>
+
+    <div class="threat-panel">
+        <h3>📊 FORENSIC TIMELINE</h3>
+        <p><strong>May 28, 1996:</strong> Root Agency Certificate Created (Backdated)</p>
+        <p><strong>2022-2024:</strong> Marriage Period - Physical Access to Systems</p>
+        <p><strong>July 12, 2025:</strong> Cyberstalking Attack Begins</p>
+        <p><strong>August 18, 2025:</strong> Peak Attack Activity Detected</p>
+        <p><strong>October 12, 2025:</strong> Attack Discovered & Emergency Response</p>
+        <p><strong>October 13, 2025:</strong> SOC Deployed - Hacker Hunting Active</p>
+    </div>
+
+    <div class="evidence-panel">
+        <h3>⚖️ LEGAL PROSECUTION PACKAGE</h3>
+        <p><strong>Federal Crimes Documented:</strong></p>
+        <ul>
+            <li>18 USC 1030 - Computer Fraud and Abuse Act (10 years)</li>
+            <li>18 USC 2261A - Cyberstalking (5 years)</li>
+            <li>18 USC 2701 - Stored Communications Act (5 years)</li>
+            <li>18 USC 1341 - Wire/Mail Fraud (20 years)</li>
+        </ul>
+        <p><strong>Evidence Strength:</strong> <span class="status-good">PROSECUTION-READY</span></p>
+        <p><strong>Victim Impact:</strong> Severe emotional distress, relationship interference</p>
+        <p><strong>Insider Threat:</strong> Exploited marital access for long-term surveillance</p>
+    </div>
+
+    <div class="header">
+        <h3>🎯 BAKERHQ SOC - PROTECTING DIGITAL LIVES</h3>
+        <p>Last Updated: <span id="timestamp"></span></p>
+        <p><strong>Mission Status:</strong> <span class="blink status-critical">HUNTING HACKERS IN PROGRESS</span></p>
+    </div>
+
+    <!-- Live Account Activity Feed -->
+    <div class="evidence-panel">
+        <h3>🟢 Live Account Activity Feed (Lilly)</h3>
+        <pre id="activity-feed" style="background:rgba(0,255,65,0.05); color:#00ff41; padding:15px; border-radius:10px; max-height:300px; overflow-y:auto; font-family:'Space Mono',monospace;"></pre>
+    </div>
+
+    <!-- AI Assistant & Threat Summary Panel -->
+    <div class="threat-panel" style="background:linear-gradient(135deg,rgba(0,255,65,0.08),rgba(0,153,255,0.08));box-shadow:0 4px 24px rgba(0,255,65,0.08);margin-bottom:30px;">
+        <h3 style="margin-bottom:10px;font-family:'Orbitron',sans-serif;letter-spacing:1px;">🤖 AI Security Assistant</h3>
+        <div id="ai-summary" style="margin-bottom:15px;font-size:1.15em;font-weight:500;"></div>
+        <div id="ai-actions" style="display:flex;gap:12px;"></div>
+        <textarea id="ai-query" placeholder="Ask the AI about threats, actions, or recommendations..." style="width:100%;margin-top:15px;padding:10px;border-radius:8px;border:1px solid #0099ff;font-family:'Space Mono',monospace;"></textarea>
+        <button onclick="askAI()" style="margin-top:10px;background:#0099ff;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;">Ask AI</button>
+        <div id="ai-response" style="margin-top:15px;font-size:1em;color:#ffaa00;"></div>
+    </div>
+
+    <!-- Premium Enterprise Footer -->
+    <footer style="margin-top: 50px; padding: 40px; background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(26, 10, 46, 0.8)); border-top: 2px solid var(--primary-neon); text-align: center; border-radius: 15px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+            <div>
+                <h3 style="color: var(--primary-neon); margin-bottom: 15px;">🔒 Security Status</h3>
+                <p>Enterprise-Grade Protection</p>
+                <p>24/7 AI-Powered Monitoring</p>
+                <p>Real-Time Threat Detection</p>
+            </div>
+            <div>
+                <h3 style="color: var(--info-blue); margin-bottom: 15px;">📊 Analytics</h3>
+                <p>Advanced Behavioral Analysis</p>
+                <p>Predictive Threat Modeling</p>
+                <p>Machine Learning Insights</p>
+            </div>
+            <div>
+                <h3 style="color: var(--danger-red); margin-bottom: 15px;">⚡ Response</h3>
+                <p>Automated Incident Response</p>
+                <p>Emergency Protocol Active</p>
+                <p>Legal Evidence Collection</p>
+            </div>
+        </div>
+        
+        <hr style="border: 1px solid var(--primary-neon); margin: 30px 0; opacity: 0.3;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <h4 style="color: var(--primary-neon); margin: 0;">BakerHQ Security Operations Center</h4>
+                <p style="margin: 5px 0; opacity: 0.8;">© 2025 Baker Aldridge | Enterprise Cybersecurity Division</p>
+            </div>
+            <div style="text-align: right;">
+                <p style="color: var(--success-green); font-weight: bold; margin: 0;">🛡️ SYSTEM SECURE</p>
+                <p style="opacity: 0.8; margin: 5px 0;">Last Updated: <span id="footer-timestamp"></span></p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 20px; background: rgba(0, 255, 65, 0.1); border: 1px solid var(--primary-neon); border-radius: 10px;">
+            <p style="margin: 0; font-size: 14px; opacity: 0.9;">
+                🚨 <strong>CLASSIFIED:</strong> This system contains sensitive cybersecurity intelligence. 
+                Unauthorized access is prohibited and monitored. All activities are logged for legal prosecution.
+                Federal charges pending for Root Agency certificate fraud and cyberstalking operations.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Update timestamp every second
+        function updateTime() {
+            const now = new Date().toLocaleString();
+            document.getElementById('timestamp').textContent = now;
+            // Update footer timestamp too
+            const footerTimestamp = document.getElementById('footer-timestamp');
+            if (footerTimestamp) {
+                footerTimestamp.textContent = now;
+            }
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // Live activity feed updater
+        function updateActivityFeed() {
+            fetch('account_activity.log')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('activity-feed').textContent = data;
+                });
+        }
+        updateActivityFeed();
+        setInterval(updateActivityFeed, 5000); // Refresh every 5 seconds
+        
+        // Enhanced AI summary and actions
+        function summarizeThreats(activityLog) {
+            let summary = '';
+            let actions = [];
+            let color = '#00ff41';
+            if (activityLog.includes('⚠️')) {
+                summary = '<span style="color:#ff0040;font-weight:bold;">Critical threat detected:</span> Gmail credentials found. Immediate action recommended.';
+                actions.push({label:'Block Hacker IP',action:'blockIP',color:'#ff0040'});
+                actions.push({label:'Flag Suspicious Email',action:'flagEmail',color:'#ffaa00'});
+                color = '#ff0040';
+            } else if (activityLog.includes('No saved Gmail credentials')) {
+                summary = '<span style="color:#00ff41;font-weight:bold;">System Secure:</span> No immediate email threats detected.';
+                actions.push({label:'Generate Threat Report',action:'generateReport',color:'#0099ff'});
+                color = '#00ff41';
+            } else {
+                summary = '<span style="color:#ffaa00;font-weight:bold;">Monitoring:</span> Awaiting new threat data...';
+                actions.push({label:'Generate Threat Report',action:'generateReport',color:'#0099ff'});
+                color = '#ffaa00';
+            }
+            return {summary,actions,color};
+        }
+        function updateAISummary() {
+            fetch('account_activity.log')
+                .then(response => response.text())
+                .then(data => {
+                    const result = summarizeThreats(data);
+                    document.getElementById('ai-summary').innerHTML = result.summary;
+                    // Render action buttons
+                    const actionsDiv = document.getElementById('ai-actions');
+                    actionsDiv.innerHTML = '';
+                    result.actions.forEach(act => {
+                        const btn = document.createElement('button');
+                        btn.textContent = act.label;
+                        btn.style.background = act.color;
+                        btn.style.color = '#fff';
+                        btn.style.border = 'none';
+                        btn.style.padding = '10px 18px';
+                        btn.style.borderRadius = '8px';
+                        btn.style.fontWeight = 'bold';
+                        btn.style.cursor = 'pointer';
+                        btn.onclick = window[act.action];
+                        actionsDiv.appendChild(btn);
+                    });
+                });
+        }
+        updateAISummary();
+        setInterval(updateAISummary, 5000);
+
+        // Action button handlers (automate with PowerShell endpoints)
+        function blockIP() {
+            fetch('block_ip.ps1').then(()=>alert('Block IP action triggered.')); // Replace with real endpoint
+        }
+        function flagEmail() {
+            fetch('flag_email.ps1').then(()=>alert('Flag Email action triggered.')); // Replace with real endpoint
+        }
+        function generateReport() {
+            fetch('generate_report.ps1').then(()=>alert('Threat report generated.')); // Replace with real endpoint
+        }
+
+        // OpenAI integration (requires API key and backend proxy)
+        function askAI() {
+            const query = document.getElementById('ai-query').value;
+            fetch('https://your-backend-proxy/openai', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt: query})
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ai-response').textContent = data.response;
+            })
+            .catch(()=>{
+                document.getElementById('ai-response').textContent = 'AI response unavailable. Please configure backend.';
+            });
+        }
+        
+        // Add premium hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enhanced panel interactions
+            const panels = document.querySelectorAll('.threat-panel, .evidence-panel');
+            panels.forEach(panel => {
+                panel.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                panel.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Stat card animations
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) rotateY(5deg)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotateY(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

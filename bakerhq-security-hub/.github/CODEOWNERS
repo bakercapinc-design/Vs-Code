@@ -1,0 +1,15 @@
+# CODEOWNERS file for bakerhq-security-hub
+# This file defines code ownership and review requirements for the repository
+# Learn more: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+# Unless a later match takes precedence, these users will be requested for review
+*       @bakercapinc-design/security-team
+
+# Workflow and CI/CD configurations require security team review
+/.github/workflows/     @bakercapinc-design/security-team
+/.github/               @bakercapinc-design/security-team
+
+# Security-related files require security team approval
+/security/              @bakercapinc-design/security-team
+*.security.yml          @bakercapinc-design/security-team

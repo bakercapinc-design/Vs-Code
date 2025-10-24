@@ -1,0 +1,134 @@
+{
+  "bakerhq_soc_status": {
+    "timestamp": "2025-10-13T23:45:00Z",
+    "status": "ACTIVE_THREATS_DETECTED", 
+    "threat_level": 9,
+    "case_id": "BAKERHQ-2025-001",
+    
+    "active_threats": [
+      {
+        "type": "malicious_certificate",
+        "name": "Root Agency Certificate",
+        "severity": "critical",
+        "thumbprint": "FEE449EE0E3965A5246F000E87FDE2A065FD89D4",
+        "status": "active",
+        "description": "Self-signed certificate used for authentication bypass"
+      },
+      {
+        "type": "insider_threat",
+        "actor": "Alex Sullivan", 
+        "severity": "critical",
+        "confidence": 95,
+        "description": "Ex-spouse cyberstalking operation targeting Lillian Buttry"
+      },
+      {
+        "type": "data_exfiltration",
+        "scope": "2205_emails",
+        "severity": "high", 
+        "status": "contained",
+        "description": "Gmail account compromise with large-scale data theft"
+      }
+    ],
+    
+    "hacker_ips": [
+      {
+        "ip": "192.168.1.101",
+        "role": "primary_attack_source", 
+        "status": "blocked",
+        "first_seen": "2025-07-12T10:30:00Z",
+        "last_activity": "2025-10-12T21:15:00Z"
+      },
+      {
+        "ip": "192.168.1.153", 
+        "role": "secondary_source",
+        "status": "blocked",
+        "connections": 47
+      },
+      {
+        "ip": "192.168.1.154",
+        "role": "backup_vector", 
+        "status": "monitored",
+        "connections": 23
+      }
+    ],
+    
+    "attack_timeline": {
+      "duration_days": 92,
+      "start_date": "2025-07-12",
+      "discovery_date": "2025-10-12", 
+      "phase": "containment",
+      "emails_stolen": 2205,
+      "fake_contacts_created": 150
+    },
+    
+    "evidence_package": {
+      "status": "prosecution_ready",
+      "chain_of_custody": "secured",
+      "federal_charges": [
+        "18_USC_1030_computer_fraud",
+        "18_USC_2261A_cyberstalking", 
+        "18_USC_2701_communications_theft",
+        "18_USC_1341_wire_fraud"
+      ],
+      "evidence_strength": "smoking_gun"
+    },
+    
+    "ai_analysis": {
+      "insider_threat_confidence": 95,
+      "behavioral_score": 90,
+      "escalation_risk": 85,
+      "technical_sophistication": 90,
+      "recommendation": "immediate_law_enforcement_contact"
+    },
+    
+    "security_recommendations": [
+      {
+        "action": "remove_root_agency_certificate",
+        "priority": "critical",
+        "effectiveness": 99,
+        "status": "pending"
+      },
+      {
+        "action": "password_reset_cascade", 
+        "priority": "high",
+        "effectiveness": 95,
+        "status": "pending"
+      },
+      {
+        "action": "enable_fresh_2fa",
+        "priority": "high", 
+        "effectiveness": 90,
+        "status": "pending"
+      },
+      {
+        "action": "file_restraining_order",
+        "priority": "medium",
+        "effectiveness": 80,
+        "status": "recommended"
+      },
+      {
+        "action": "law_enforcement_contact",
+        "priority": "critical",
+        "effectiveness": 90, 
+        "status": "ready"
+      }
+    ],
+    
+    "system_status": {
+      "soc_dashboard": "operational",
+      "threat_monitoring": "active", 
+      "ai_analyzer": "online",
+      "evidence_preservation": "secured",
+      "network_security": "enhanced",
+      "quarantine_status": "2205_emails_secured"
+    },
+    
+    "next_steps": [
+      "Execute certificate removal protocol",
+      "Initiate password security cascade", 
+      "Contact law enforcement with evidence package",
+      "Implement enhanced monitoring for Lillian Buttry",
+      "Prepare for potential threat escalation"
+    ]
+  }
+}
