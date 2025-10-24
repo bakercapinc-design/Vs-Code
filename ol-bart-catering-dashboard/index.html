@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ol' Bart Southern Eats Catering Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+  <body>
+    <div id="onboarding-popup" class="onboarding-popup" style="display:none;">
+      <div class="onboarding-content">
+        <h2>Welcome to Ol' Bart Southern Eats Dashboard!</h2>
+        <p>This dashboard helps you manage events, staff, inventory, and more. Click 'Next' to see a quick tour.</p>
+        <button id="onboarding-next">Next</button>
+        <button id="onboarding-close">Close</button>
+      </div>
+    </div>
+  <header class="dashboard-header">
+    <h1>Ol' Bart Southern Eats Catering Dashboard</h1>
+    <p class="designer-credit">Designed & Powered by Baker Aldridge</p>
+    <div class="global-search-bar">
+      <input type="text" id="global-search" placeholder="Search dashboard..." aria-label="Global Search" />
+      <span class="search-icon" aria-hidden="true">🔍</span>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme">
+      <span class="theme-icon" id="theme-icon" aria-hidden="true">🌞</span>
+      <span class="theme-label">Light Mode</span>
+    </button>
+    <button id="contrast-toggle" class="contrast-toggle" aria-label="Toggle high contrast mode">
+      <span class="contrast-icon" aria-hidden="true">🌓</span>
+      <span class="contrast-label">High Contrast</span>
+    </button>
+  </header>
+  <nav class="dashboard-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="#event-tracking" tabindex="0" aria-label="Event Tracking">Event Tracking</a></li>
+      <li><a href="#staff-management" tabindex="0" aria-label="Staff Management">Staff Management</a></li>
+      <li><a href="#checklists" tabindex="0" aria-label="Checklists">Checklists</a></li>
+      <li><a href="#calendar" tabindex="0" aria-label="Event Calendar">Event Calendar</a></li>
+      <li><a href="#vendors" tabindex="0" aria-label="Vendors">Vendors</a></li>
+      <li><a href="#budget" tabindex="0" aria-label="Budget">Budget</a></li>
+      <li><a href="#documents" tabindex="0" aria-label="Documents">Documents</a></li>
+      <li><a href="#guests" tabindex="0" aria-label="Guests">Guests</a></li>
+      <li><a href="#alerts" tabindex="0" aria-label="Alerts">Alerts</a></li>
+      <li><a href="#reports" tabindex="0" aria-label="Reports">Reports</a></li>
+      <li><a href="#emergency" tabindex="0" aria-label="Emergency Info">Emergency Info</a></li>
+    </ul>
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation" tabindex="0">☰</button>
+  </nav>
+  <main>
+      <section id="timeline-panel">
+        <h2>Event Timeline</h2>
+      </section>
+      <section id="favorites">
+        <h2>Favorites</h2>
+        <div id="favorites-panel"></div>
+      </section>
+    <section id="event-tracking">
+      <h2>Real-Time Event Tracking</h2>
+    <span class="help-icon" title="See live progress, guest counts, and task status for your events.">?</span>
+      <div id="event-progress"></div>
+    </section>
+    <section id="staff-management">
+      <h2>Staff Management</h2>
+    <span class="help-icon" title="Add, edit, and view staff schedules and contact info easily.">?</span>
+      <div id="staff-list"></div>
+    </section>
+    <section id="checklists">
+      <h2>Interactive Checklists</h2>
+    <span class="help-icon" title="Track prep, service, and cleanup tasks. Drag to reorder, check to mark done.">?</span>
+      <div id="checklist"></div>
+    </section>
+    <section id="calendar">
+      <h2>Event Calendar</h2>
+    <span class="help-icon" title="Schedule events with drag-and-drop. Add times and details easily.">?</span>
+      <div id="calendar-view"></div>
+    </section>
+    <section id="vendors">
+      <h2>Vendor & Supplier Management</h2>
+    <span class="help-icon" title="Manage vendor contacts, contracts, and ratings.">?</span>
+      <div id="vendor-list"></div>
+    </section>
+    <section id="budget">
+      <h2>Budget Dashboard</h2>
+    <span class="help-icon" title="Track expenses, payments, and profit for your events.">?</span>
+      <div id="budget-summary"></div>
+    </section>
+    <section id="documents">
+      <h2>Document Uploads</h2>
+    <span class="help-icon" title="Upload and manage menus, permits, and contracts.">?</span>
+      <div id="document-upload"></div>
+    </section>
+    <section id="guests">
+      <h2>Guest RSVP & Dietary Tracking</h2>
+    <span class="help-icon" title="Track RSVPs and dietary needs. Import/export guest lists.">?</span>
+      <div id="guest-list"></div>
+    </section>
+    <section id="alerts">
+      <h2>Alerts & Reminders</h2>
+    <span class="help-icon" title="Get urgent notifications for key tasks and deadlines.">?</span>
+      <div id="alerts-list"></div>
+    </section>
+    <section id="reports">
+      <h2>Post-Event Reports & Feedback</h2>
+    <span class="help-icon" title="Collect feedback and view analytics for your events.">?</span>
+      <div id="report-summary"></div>
+    </section>
+    <section id="ai-assistant">
+      <h2>AI Assistant</h2>
+    <span class="help-icon" title="Get quick help, menu ideas, and troubleshooting.">?</span>
+      <div id="ai-panel"></div>
+    </section>
+    <section id="inventory">
+      <h2>Inventory Management</h2>
+    <span class="help-icon" title="Track supplies and get reorder alerts.">?</span>
+      <div id="inventory-panel"></div>
+    </section>
+    <section id="notes">
+      <h2>Quick Notes</h2>
+    <span class="help-icon" title="Jot down ideas and reminders for your team.">?</span>
+      <div id="notes-panel"></div>
+    </section>
+    <section id="emergency">
+      <h2>Emergency Info Panel</h2>
+    <span class="help-icon" title="Quick access to emergency contacts and instructions.">?</span>
+      <div id="emergency-info"></div>
+    </section>
+  </main>
+  <button id="fab" class="fab" aria-label="Quick Add">+</button>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025 Ol' Bart Southern Eats. Designed & Powered by Baker Aldridge.</p>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
